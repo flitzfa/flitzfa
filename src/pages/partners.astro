@@ -11,209 +11,501 @@ const navigation = [
   { label: 'Demos', href: '#demos' },
   { label: 'Preguntas', href: '#preguntas' },
 ];
-const audiences = ['Gráficas', 'Community managers', 'Diseño y branding', 'Agencias pequeñas', 'Fotografía y producción', 'Consultoría y marketing'];
-const areas = [
-  { name: 'Sitios web', description: 'Una web propia para presentar el negocio y recibir consultas. Landings, webs de negocios, portfolios o sitios institucionales.' },
-  { name: 'Automatizaciones', description: 'Menos tareas repetidas y menos información copiada a mano. Formularios, organización de consultas, seguimiento y flujos entre herramientas, con asistencia de IA cuando aporte valor.' },
-  { name: 'Sistemas', description: 'Herramientas para trabajar mejor puertas adentro: paneles, gestión y soluciones a medida para un proceso que hoy queda repartido entre planillas y mensajes.' },
-  { name: 'Integraciones', description: 'Conectar lo que el negocio ya usa: Google Workspace, correo, bases de datos y herramientas externas mediante APIs o webhooks. También WhatsApp cuando la integración disponible lo permita.' },
+
+const heroModes = [
+  {
+    id: 'derivacion',
+    label: 'Derivación',
+    heading: 'Me presentás al cliente y yo me encargo.',
+    summary: 'Converso con el cliente, defino el alcance, preparo el presupuesto y resuelvo el desarrollo hasta la entrega. Si corresponde, acordamos comisión antes de arrancar.',
+    roles: [
+      ['Relación comercial', 'Pasa a flitzfa con tu presentación'],
+      ['Desarrollo y soporte', 'A cargo de flitzfa de principio a fin'],
+      ['Acuerdo económico', 'Comisión clara acordada de antemano'],
+    ],
+  },
+  {
+    id: 'whitelabel',
+    label: 'White label',
+    heading: 'Trabajo detrás de tu marca.',
+    summary: 'Vos mantenés el vínculo comercial con el cliente. Yo desarrollo la parte técnica coordinado con vos y entregamos bajo tu marca.',
+    roles: [
+      ['Relación comercial', 'Sigue 100% de tu lado'],
+      ['Desarrollo técnico', 'A cargo de flitzfa, coordinado con vos'],
+      ['Entrega y marca', 'Bajo tu nombre, con tiempos acordados'],
+    ],
+  },
 ];
+
+const audiences = [
+  'Gráficas',
+  'Community managers',
+  'Diseño y branding',
+  'Agencias pequeñas',
+  'Fotografía y producción',
+  'Consultoría y marketing',
+];
+
+const areas = [
+  {
+    name: 'Sitios web',
+    description: 'Una web propia para presentar el negocio y recibir consultas. Landings, webs de comercios, portfolios o sitios institucionales.',
+  },
+  {
+    name: 'Automatizaciones',
+    description: 'Menos tareas repetidas y menos información copiada a mano. Formularios, orden de consultas, seguimientos y flujos entre herramientas, con IA cuando suma valor.',
+  },
+  {
+    name: 'Sistemas',
+    description: 'Herramientas para trabajar mejor puertas adentro: paneles, gestión y soluciones a medida cuando las planillas y mensajes ya quedan chicos.',
+  },
+  {
+    name: 'Integraciones',
+    description: 'Conectar lo que el negocio ya usa: Google Workspace, correo, bases de datos y herramientas externas vía APIs o webhooks.',
+  },
+];
+
 const steps = [
   ['Aparece una necesidad', 'Un cliente te pide algo técnico que queda fuera de tu servicio.'],
   ['Me contás el problema', 'Con el contexto que tengas alcanza para empezar.'],
-  ['Buscamos una solución', 'Revisamos qué tiene sentido hacer y qué necesitamos comprobar.'],
+  ['Buscamos una solución', 'Revisamos qué tiene sentido hacer y qué conviene comprobar primero.'],
   ['Acordamos cómo trabajar', 'Definimos alcance, presupuesto, tiempos y quién habla con el cliente.'],
-  ['Desarrollo y entrega', 'Resuelvo la parte técnica y coordinamos la revisión y la entrega.'],
+  ['Desarrollo y entrega', 'Resuelvo la parte técnica y coordinamos la revisión y publicación.'],
 ];
+
 const faqs = [
-  ['¿Tengo que saber qué solución necesita mi cliente?', 'No. Con entender el problema alcanza para empezar. Podemos revisar juntos el proceso actual y las opciones.'],
-  ['¿Podemos trabajar bajo mi marca?', 'Sí. Según el proyecto podemos coordinar una modalidad white label: vos mantenés la relación comercial y yo desarrollo la parte técnica. Acordamos la comunicación y la entrega antes de empezar.'],
-  ['¿Sólo hacés páginas web?', 'También desarrollo automatizaciones, integraciones y sistemas. La herramienta depende del problema; no hace falta elegirla de antemano.'],
-  ['¿Y si todavía no sabemos si el proyecto es viable?', 'Lo analizamos antes de comprometer alcance o presupuesto. Si hay una parte incierta, primero propongo una comprobación acotada.'],
-  ['¿Trabajás sólo en Buenos Aires?', 'Estoy en Buenos Aires y podemos trabajar de forma remota, coordinando horarios y un canal de comunicación.'],
+  [
+    '¿Tengo que saber qué solución necesita mi cliente?',
+    'No. Con entender el problema alcanza para empezar. Podemos revisar juntos cómo trabaja hoy y qué opciones tienen sentido.',
+  ],
+  [
+    '¿Podemos trabajar bajo mi marca?',
+    'Sí. En modalidad white label vos mantenés la relación comercial y yo desarrollo la parte técnica. Acordamos comunicación y entregas antes de empezar.',
+  ],
+  [
+    '¿Sólo hacés páginas web?',
+    'También desarrollo automatizaciones, integraciones y sistemas a medida. La herramienta depende del problema; no hace falta elegirla de antemano.',
+  ],
+  [
+    '¿Y si todavía no sabemos si el proyecto es viable?',
+    'Lo analizamos antes de comprometer alcance o presupuesto. Si hay una parte incierta, propongo primero una comprobación acotada.',
+  ],
+  [
+    '¿Trabajás sólo en Buenos Aires?',
+    'Estoy en Buenos Aires y trabajo de forma remota, coordinando horarios y un canal claro de comunicación.',
+  ],
 ];
 ---
 
 <Layout
-  title="Colaboraciones | flitzfa — Web, automatizaciones y sistemas"
+  title="Colaboraciones | flitzfa. Webs, automatizaciones y sistemas"
   description="Fabricio Enriquez, flitzfa: apoyo técnico para agencias, diseñadores y community managers. Webs, automatizaciones, integraciones y sistemas para tus clientes."
 >
-  <Navbar items={navigation} />
-  <main id="contenido-principal" tabindex="-1" class="partners-page">
-    <section class="partner-wrap partner-hero" aria-labelledby="partner-title">
-      <p class="partner-kicker">Colaboraciones</p>
-      <h1 id="partner-title">Para agencias y freelancers<br /><span>que necesitan una mano técnica.</span></h1>
-      <div class="hero-bottom">
-        <div>
-          <p class="partner-lead">Si tus clientes necesitan algo técnico que vos no ofrecés, podemos trabajar juntos.</p>
-          <p class="partner-copy">Soy Fabricio, de flitzfa. Hago webs, automatizaciones, integraciones y sistemas, y puedo sumarme a lo que ya hacés con tus clientes.</p>
-          <div class="partner-actions">
-            <a class="partner-button" href="#contacto">Hablemos</a>
-            <a class="partner-text-link" href="#resolver">Ver qué puedo resolver <span aria-hidden="true">↓</span></a>
+  <Navbar items={navigation} overlayHero />
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- Full-Bleed Architectural Forest Hero + Interactive Mode Switcher -->
+    <section
+      id="inicio"
+      class="relative w-full overflow-hidden bg-[#1A2E20] text-[#F5F6F0] pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+      aria-labelledby="partner-title"
+      style="background-image: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(79, 122, 89, 0.34), transparent 70%);"
+    >
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="max-w-5xl mx-auto text-center">
+          <h1
+            id="partner-title"
+            class="hero-rise font-serif font-medium text-[#F5F6F0] text-[clamp(2.75rem,6.8vw,5.75rem)] leading-[0.98] tracking-[-0.035em]"
+            style="--d: 40ms"
+          >
+            Apoyo técnico para agencias y freelancers<span class="text-[#8CC096]">.</span>
+          </h1>
+
+          <p
+            class="hero-rise mt-7 sm:mt-8 mx-auto max-w-[48ch] type-body text-[#DCE8DC]/90"
+            style="--d: 140ms"
+          >
+            Si tus clientes necesitan una web, automatización o sistema a medida, resuelvo la parte técnica mientras vos cuidás la relación.
+          </p>
+
+          <div class="hero-rise mt-8 sm:mt-10 flex justify-center" style="--d: 220ms">
+            <a
+              href="#contacto"
+              class="inline-flex min-h-12 items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#F5F6F0] text-[#141D16] type-sm font-semibold hover:bg-[#DCE8DC] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 shadow-sm"
+            >
+              <span>Hablemos</span>
+              <span class="text-[#375B3F]" aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
-        <aside class="hero-note" aria-label="La idea de la colaboración">
-          <p>Si un cliente te pide una web o automatizar algo, no tenés que decirle que no.</p>
-          <span>Vos conocés al cliente y sabés qué le hace falta. La parte técnica, desde la propuesta hasta la entrega, queda de mi lado.</span>
-        </aside>
+
+        <!-- Wide Interactive Collaboration Stage -->
+        <div
+          class="hero-rise mt-14 sm:mt-16 lg:mt-20 max-w-5xl mx-auto rounded-3xl bg-[#223A29]/90 border border-[#F5F6F0]/12 p-6 sm:p-8 lg:p-10 shadow-2xl"
+          style="--d: 320ms"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#F5F6F0]/12">
+            <div
+              role="tablist"
+              aria-label="Modalidades de colaboración"
+              class="inline-flex self-start rounded-full bg-[#142419] p-1 border border-[#F5F6F0]/10"
+            >
+              {heroModes.map((mode, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`partner-tab-${mode.id}`}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  aria-controls={`partner-panel-${mode.id}`}
+                  data-partner-tab={mode.id}
+                  class:list={[
+                    'px-5 py-2 rounded-full type-sm font-medium cursor-pointer',
+                    idx === 0
+                      ? 'bg-[#F5F6F0] text-[#141D16]'
+                      : 'text-[#DCE8DC]/80 hover:text-[#F5F6F0]',
+                  ]}
+                >
+                  {mode.label}
+                </button>
+              ))}
+            </div>
+
+            <a
+              href="#resolver"
+              class="type-sm font-medium text-[#DCE8DC]/85 hover:text-[#F5F6F0] underline decoration-[#8CC096] underline-offset-4 self-start sm:self-auto"
+            >
+              Ver qué puedo resolver ↓
+            </a>
+          </div>
+
+          <div class="mt-6 sm:mt-8">
+            {heroModes.map((mode, idx) => (
+              <div
+                role="tabpanel"
+                id={`partner-panel-${mode.id}`}
+                aria-labelledby={`partner-tab-${mode.id}`}
+                data-partner-panel={mode.id}
+                hidden={idx !== 0}
+                class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+              >
+                <div class="lg:col-span-6 space-y-4">
+                  <p class="type-sm font-medium text-[#9BB89E]">{mode.label}</p>
+                  <h2 class="type-heading text-[#F5F6F0]">{mode.heading}</h2>
+                  <p class="type-body text-[#DCE8DC]/85 max-w-[46ch]">{mode.summary}</p>
+                </div>
+
+                <dl class="lg:col-span-6 divide-y divide-[#F5F6F0]/14 border-y border-[#F5F6F0]/14">
+                  {mode.roles.map(([role, detail]) => (
+                    <div class="py-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
+                      <dt class="type-sm font-semibold text-[#9BB89E] shrink-0">{role}</dt>
+                      <dd class="type-body text-[#F5F6F0] sm:text-right">{detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="partner-wrap partner-section audience" aria-labelledby="audience-title">
-      <div>
-        <h2 id="audience-title">Si ya trabajás con negocios,<br /><span>podemos complementarnos.</span></h2>
-        <p class="partner-copy">A veces aparece una necesidad técnica que queda fuera de lo que ofrecés. Podemos verla juntos, sin que tengas que sumar un área de desarrollo a tu trabajo.</p>
-      </div>
-      <ul class="audience-list">{audiences.map((audience) => <li>{audience}</li>)}</ul>
-    </section>
+    <!-- Audience Section -->
+    <section class="py-20 sm:py-28" aria-labelledby="audience-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-6 space-y-5">
+          <h2 id="audience-title" class="type-heading text-[#141D16]">
+            Si ya trabajás con negocios, podemos complementarnos<span class="text-[#4F7A59]">.</span>
+          </h2>
+          <p class="type-body text-[#515B53] max-w-[54ch]">
+            A veces aparece una necesidad técnica que queda fuera de lo que ofrecés. Podemos resolverla juntos, sin que tengas que armar un área de desarrollo ni decirle que no al cliente.
+          </p>
+        </div>
 
-    <section id="modalidades" class="partner-wrap partner-section" aria-labelledby="modes-title">
-      <div class="section-intro">
-        <h2 id="modes-title">Dos formas de trabajar juntos.</h2>
-        <p class="partner-copy">Elegimos la modalidad según el proyecto y cómo preferís acompañar a tu cliente.</p>
-      </div>
-      <div class="collaboration-modes">
-        <article>
-          <h3>Me presentás al cliente.</h3>
-          <p class="mode-label">Derivación</p>
-          <p>Converso con el cliente, defino el alcance, preparo el presupuesto y me encargo del desarrollo y la entrega.</p>
-          <p>Cuando corresponda, podemos acordar una comisión por la derivación. Lo conversamos antes de avanzar, con claridad para todos.</p>
-        </article>
-        <article>
-          <h3>Trabajo detrás de tu marca.</h3>
-          <p class="mode-label">White label</p>
-          <p>Vos mantenés la relación comercial. Yo resuelvo la parte técnica y trabajo coordinado con vos.</p>
-          <p>La entrega puede hacerse bajo tu marca, según lo que acordemos. Definimos quién comunica, quién revisa y cómo acompañamos al cliente.</p>
-        </article>
+        <div class="lg:col-span-6">
+          <ul class="grid grid-cols-1 sm:grid-cols-2 border-t border-[#D8DFD5]">
+            {audiences.map((audience) => (
+              <li class="py-4 sm:py-5 border-b border-[#D8DFD5] sm:odd:pr-6 type-body font-medium text-[#141D16]">
+                {audience}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section id="resolver" class="partner-wrap partner-section" aria-labelledby="areas-title">
-      <div class="section-intro">
-        <h2 id="areas-title">Qué puedo resolver<br /><span>para tus clientes.</span></h2>
-        <p class="partner-copy">Por ejemplo, un cliente que todavía no tiene web, o que pasa datos a mano de una planilla a otra.</p>
+    <!-- Collaboration Modes Detail -->
+    <section id="modalidades" class="scroll-mt-24 py-20 sm:py-28 bg-[#FCFDF9] border-y border-[#D8DFD5]" aria-labelledby="modes-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 sm:mb-16 items-end">
+          <div class="lg:col-span-7">
+            <h2 id="modes-title" class="type-heading text-[#141D16]">
+              Dos formas de trabajar juntos<span class="text-[#4F7A59]">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="type-body text-[#515B53] max-w-[50ch]">
+              Elegimos la modalidad según el proyecto y cómo preferís acompañar a tu cliente.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 border-y border-[#D8DFD5]">
+          <article class="py-10 sm:py-12 md:pr-10 lg:pr-14 border-b md:border-b-0 md:border-r border-[#D8DFD5]">
+            <h3 class="type-heading text-[#141D16]">Me presentás al cliente.</h3>
+            <p class="mt-2 type-sm font-semibold text-[#375B3F]">Derivación</p>
+            <div class="mt-6 space-y-4 type-body text-[#515B53] max-w-[52ch]">
+              <p>
+                Converso con el cliente, defino el alcance, preparo el presupuesto y me encargo del desarrollo y la entrega.
+              </p>
+              <p>
+                Cuando corresponda, podemos acordar una comisión por la derivación. Lo conversamos antes de avanzar, con claridad para todos.
+              </p>
+            </div>
+          </article>
+
+          <article class="py-10 sm:py-12 md:pl-10 lg:pl-14">
+            <h3 class="type-heading text-[#141D16]">Trabajo detrás de tu marca.</h3>
+            <p class="mt-2 type-sm font-semibold text-[#375B3F]">White label</p>
+            <div class="mt-6 space-y-4 type-body text-[#515B53] max-w-[52ch]">
+              <p>
+                Vos mantenés la relación comercial. Yo resuelvo la parte técnica y trabajo coordinado con vos.
+              </p>
+              <p>
+                La entrega puede hacerse bajo tu marca, según lo que acordemos. Definimos quién comunica, quién revisa y cómo acompañamos al cliente.
+              </p>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="areas-list">{areas.map((area) => (
-        <article><h3>{area.name}</h3><p>{area.description}</p></article>
-      ))}</div>
     </section>
 
-    <section class="partner-wrap demos-block" aria-label="Demos propias de flitzfa">
-      <DemosSection headingLevel={2} ctaLabel="Probar demo" title="Ejemplos que podés probar y mostrar." description="Estas son demos propias con negocios ficticios. Sirven para conversar sobre una necesidad y pueden adaptarse a distintos rubros; no son trabajos realizados para esos negocios." />
-      <div class="other-work">
-        <p>También tengo automatizaciones propias, como un sistema de prospección que estoy armando. Las webs que hice para clientes reales están en el portfolio.</p>
-        <a class="partner-text-link" href="/#proyectos">Ver proyectos web <span aria-hidden="true">↗</span></a>
+    <!-- Areas / What I Can Solve -->
+    <section id="resolver" class="scroll-mt-24 py-20 sm:py-28" aria-labelledby="areas-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 sm:mb-16 items-end">
+          <div class="lg:col-span-7">
+            <h2 id="areas-title" class="type-heading text-[#141D16]">
+              Qué puedo resolver para tus clientes<span class="text-[#4F7A59]">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="type-body text-[#515B53] max-w-[52ch]">
+              Por ejemplo, un cliente que todavía no tiene web, o que pasa datos a mano de una planilla a otra.
+            </p>
+          </div>
+        </div>
+
+        <div class="divide-y divide-[#D8DFD5] border-y border-[#D8DFD5]">
+          {areas.map((area) => (
+            <div class="group py-8 sm:py-10 transition-colors duration-200 hover:bg-[#FCFDF9] px-4 sm:px-6 -mx-4 sm:-mx-6 rounded-2xl">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-baseline">
+                <div class="lg:col-span-5">
+                  <h3 class="type-heading text-[#141D16] group-hover:text-[#1A2E20]">
+                    {area.name}
+                  </h3>
+                </div>
+                <div class="lg:col-span-7">
+                  <p class="type-body text-[#515B53] max-w-[60ch]">
+                    {area.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Demos Block -->
+        <div class="pt-4" aria-label="Demos propias de flitzfa">
+          <DemosSection
+            headingLevel={2}
+            ctaLabel="Probar demo"
+            title="Ejemplos que podés probar y mostrar."
+            description="Estas son demos propias con negocios ficticios. Sirven para conversar sobre una necesidad y pueden adaptarse a distintos rubros; no son trabajos realizados para esos negocios."
+          />
+
+          <div class="mt-10 pt-8 border-t border-[#D8DFD5] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <p class="type-body text-[#515B53] max-w-[60ch]">
+              También tengo automatizaciones propias, como un sistema de prospección que estoy armando. Las webs que hice para clientes reales están en el portfolio.
+            </p>
+            <a
+              href="/#proyectos"
+              class="shrink-0 inline-flex min-h-11 items-center gap-2 type-sm font-semibold text-[#141D16] underline decoration-[#4F7A59] decoration-2 underline-offset-4 hover:text-[#375B3F]"
+            >
+              <span>Ver proyectos web</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="partner-wrap partner-section" aria-labelledby="process-title">
-      <div class="section-intro"><h2 id="process-title">Empezamos con una conversación.</h2><p class="partner-copy">Sin tener que llegar con un brief técnico resuelto.</p></div>
-      <ol class="partner-steps">{steps.map(([title, description]) => <li><h3>{title}</h3><p>{description}</p></li>)}</ol>
-    </section>
+    <!-- Process Band (Deep Forest Architectural Stage) -->
+    <section class="py-20 sm:py-28 bg-[#1A2E20] text-[#F5F6F0]" aria-labelledby="process-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-14 sm:mb-18 items-end">
+          <div class="lg:col-span-7">
+            <h2 id="process-title" class="type-heading text-[#F5F6F0]">
+              Empezamos con una conversación<span class="text-[#8CC096]">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="type-body text-[#DCE8DC]/85 max-w-[48ch]">
+              Sin tener que llegar con un brief técnico resuelto. Con contarme el problema alcanza.
+            </p>
+          </div>
+        </div>
 
-    <section class="philosophy" aria-labelledby="philosophy-title">
-      <div class="partner-wrap philosophy-inner">
-        <h2 id="philosophy-title">La idea es complementar<br /><span>lo que ya hacés.</span></h2>
-        <div><p>Tu relación con el cliente sigue siendo tuya. Antes de arrancar acordamos cómo participo y cómo nos comunicamos.</p><p>Si una solución más simple alcanza, la propongo. Si algo no hace falta o necesita comprobarse, lo hablamos antes de venderlo.</p></div>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+          {steps.map(([title, description], index) => (
+            <li class="border-t border-[#F5F6F0]/20 pt-6 flex flex-col">
+              <span class="type-sm font-semibold text-[#8CC096] mb-3" aria-hidden="true">
+                {index + 1}.
+              </span>
+              <h3 class="type-body font-bold text-[#F5F6F0] mb-2.5">{title}</h3>
+              <p class="type-sm text-[#DCE8DC]/80">{description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
-    <section id="preguntas" class="partner-wrap partner-section faq-section" aria-labelledby="faq-title">
-      <h2 id="faq-title">Antes de hablar.</h2>
-      <div class="partner-faq">{faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    <!-- Philosophy -->
+    <section class="py-20 sm:py-28 bg-[#FCFDF9] border-b border-[#D8DFD5]" aria-labelledby="philosophy-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <h2 id="philosophy-title" class="type-heading text-[#141D16]">
+            La idea es complementar lo que ya hacés<span class="text-[#4F7A59]">.</span>
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5 type-body text-[#515B53] max-w-[58ch]">
+          <p class="text-[#141D16]">
+            Tu relación con el cliente sigue siendo tuya. Antes de arrancar acordamos cómo participo y cómo nos comunicamos.
+          </p>
+          <p>
+            Si una solución más simple alcanza, la propongo. Si algo no hace falta o necesita comprobarse antes de venderlo, lo hablamos con claridad desde el principio.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <section id="contacto" class="partner-wrap partner-contact" aria-labelledby="partner-contact-title">
-      <p class="partner-kicker">Hablemos</p>
-      <h2 id="partner-contact-title">Cuando aparezca esa necesidad,<br /><span>tenés con quién hablar.</span></h2>
-      <p class="partner-lead">Si algo queda fuera de lo que hacés, escribime. Contame el contexto y vemos cómo podemos trabajar juntos.</p>
-      <div class="partner-actions">
-        <a class="partner-button" href={siteConfig.contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Hablemos por WhatsApp (abre en otra pestaña)">Hablemos por WhatsApp <span aria-hidden="true">↗</span></a>
-        <a class="partner-text-link email-link" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+    <!-- FAQ -->
+    <section id="preguntas" class="scroll-mt-24 py-20 sm:py-28" aria-labelledby="faq-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <h2 id="faq-title" class="type-heading text-[#141D16]">
+            Antes de hablar<span class="text-[#4F7A59]">.</span>
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 border-t border-[#D8DFD5] divide-y divide-[#D8DFD5]">
+          {faqs.map(([question, answer]) => (
+            <details class="group py-6">
+              <summary class="flex items-center justify-between gap-6 cursor-pointer list-none type-body font-semibold text-[#141D16] hover:text-[#375B3F]">
+                <span>{question}</span>
+                <span
+                  class="shrink-0 w-8 h-8 rounded-full border border-[#D8DFD5] flex items-center justify-center type-sm text-[#375B3F] transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 type-body text-[#515B53] max-w-[58ch]">
+                {answer}
+              </p>
+            </details>
+          ))}
+        </div>
       </div>
-      <p class="contact-note">Conversación directa con Fabricio. Buenos Aires · Trabajo remoto.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="scroll-mt-24 py-24 sm:py-32 bg-[#FCFDF9] border-t border-[#D8DFD5]" aria-labelledby="partner-contact-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mx-auto text-center space-y-8">
+          <h2 id="partner-contact-title" class="type-heading text-[#141D16]">
+            Cuando aparezca esa necesidad, tenés con quién hablar<span class="text-[#4F7A59]">.</span>
+          </h2>
+
+          <p class="type-body text-[#515B53] max-w-[50ch] mx-auto">
+            Si algo queda fuera de lo que ofrecés, escribime. Contame el contexto y vemos cómo podemos trabajar juntos.
+          </p>
+
+          <div class="pt-2 flex justify-center">
+            <a
+              href={siteConfig.contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Hablemos por WhatsApp (abre en una nueva pestaña)"
+              class="group inline-flex min-h-12 items-center gap-3 px-9 py-4 rounded-full bg-[#1A2E20] text-[#F5F6F0] type-body font-semibold hover:bg-[#141D16] shadow-sm hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+            >
+              <span>Hablemos por WhatsApp</span>
+              <span class="text-[#8CC096] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="pt-10 border-t border-[#D8DFD5] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 type-sm text-[#515B53]">
+            <span>
+              O por correo:
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                class="inline-flex min-h-11 items-center font-medium text-[#141D16] hover:text-[#375B3F] underline underline-offset-4 ml-1"
+              >
+                {siteConfig.contact.email}
+              </a>
+            </span>
+            <span class="hidden sm:inline text-[#D8DFD5]" aria-hidden="true">/</span>
+            <span>Conversación directa con Fabricio · Buenos Aires · Trabajo remoto</span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
   <Footer />
 </Layout>
 
 <style>
-  .partners-page { --partner-measure: 76ch; }
-  .partner-wrap { max-width: 1280px; margin-inline: auto; padding-inline: 48px; }
-  .partners-page :is(section[id], div[id]) { scroll-margin-top: 112px; }
-  .partner-hero { padding-block: 64px 80px; }
-  .partner-kicker { color: var(--color-primary-text); font-size: .875rem; font-weight: 600; margin-bottom: 24px; }
-  h1 { font-size: clamp(2.6rem, 5.1vw, 4.6rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 500; max-width: 1100px; }
-  h1 span, h2 span { font-family: var(--font-editorial); font-weight: 400; font-style: italic; color: var(--color-dark); }
-  h2 { font-size: clamp(2rem, 3vw, 3rem); line-height: 1.14; letter-spacing: -.02em; font-weight: 500; }
-  h3 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.025em; font-weight: 700; }
-  .partner-lead { font-size: 1.25rem; line-height: 1.65; max-width: 54ch; }
-  .partner-copy { color: var(--color-text-muted); font-size: 1rem; line-height: 1.8; max-width: var(--partner-measure); }
-  .hero-bottom { display: grid; grid-template-columns: 1.4fr .8fr; gap: 80px; margin-top: 40px; align-items: end; }
-  .hero-bottom .partner-copy { margin-top: 18px; }
-  .partner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 28px; }
-  .partner-button { display: inline-flex; gap: 12px; align-items: center; justify-content: center; min-height: 48px; padding: 14px 26px; border-radius: 999px; font-size: .875rem; font-weight: 600; color: var(--color-bg); background: var(--color-dark); }
-  .partner-button:hover { background: var(--color-text-main); }
-  .partner-text-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: .875rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-primary); text-underline-offset: 6px; }
-  .hero-note { padding: 8px 0 8px 28px; border-left: 2px solid var(--color-primary); }
-  .hero-note p { font-family: var(--font-editorial); font-style: italic; color: var(--color-dark); font-size: 1.65rem; line-height: 1.35; }
-  .hero-note span { display: block; color: var(--color-text-muted); font-size: .875rem; line-height: 1.7; margin-top: 16px; }
-  .partner-section { padding-block: 64px; }
-  .audience { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; border-top: 1px solid var(--color-border); }
-  .audience .partner-copy { margin-top: 20px; }
-  .audience-list { display: flex; flex-wrap: wrap; gap: 0 24px; align-content: start; list-style: none; }
-  .audience-list li { padding-block: 14px; border-bottom: 1px solid var(--color-border); font-size: .95rem; }
-  .section-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: end; margin-bottom: 32px; }
-  .collaboration-modes { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--color-border); }
-  .collaboration-modes article { padding-block: 32px; }
-  .collaboration-modes article:first-child { padding-right: 48px; border-right: 1px solid var(--color-border); }
-  .collaboration-modes article:last-child { padding-left: 48px; }
-  .collaboration-modes p:not(.mode-label) { font-size: 1rem; color: var(--color-text-muted); line-height: 1.8; margin-top: 16px; max-width: 60ch; }
-  .mode-label { font-size: .875rem; color: var(--color-primary-text); font-weight: 600; margin-top: 12px; }
-  .areas-list { border-top: 1px solid var(--color-border); }
-  .areas-list article { display: grid; grid-template-columns: 1fr 1.7fr; gap: 48px; padding-block: 28px; border-bottom: 1px solid var(--color-border); }
-  .areas-list p, .other-work p, .partner-steps p { color: var(--color-text-muted); line-height: 1.8; }
-  .demos-block { padding-bottom: 32px; }
-  .demos-block :global(#demos) { margin-top: 24px; }
-  .other-work { display: flex; gap: 36px; align-items: center; justify-content: space-between; padding-block: 28px; }
-  .other-work p { max-width: 74ch; font-size: .95rem; }
-  .other-work a { flex-shrink: 0; }
-  .partner-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; list-style: none; }
-  .partner-steps li { border-top: 1px solid var(--color-border); padding-top: 20px; }
-  .partner-steps h3 { font-size: 1rem; line-height: 1.5; }
-  .partner-steps p { font-size: .875rem; margin-top: 10px; }
-  .philosophy { margin-top: 24px; padding-block: 64px; background: var(--color-surface); border-block: 1px solid var(--color-border); }
-  .philosophy-inner, .faq-section { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; }
-  .philosophy p { color: var(--color-text-muted); line-height: 1.8; }
-  .philosophy p + p { margin-top: 18px; }
-  .partner-faq details { border-bottom: 1px solid var(--color-border); }
-  .partner-faq details:first-child { border-top: 1px solid var(--color-border); }
-  .partner-faq summary { cursor: pointer; padding: 22px 4px; font-weight: 600; font-size: 1rem; line-height: 1.65; }
-  .partner-faq summary::marker { color: var(--color-primary-text); }
-  .partner-faq p { color: var(--color-text-muted); line-height: 1.8; padding: 0 4px 24px; }
-  .partner-contact { padding-block: 40px 96px; }
-  .partner-contact h2 { font-size: clamp(2.3rem, 4vw, 3.5rem); }
-  .partner-contact .partner-lead { color: var(--color-text-muted); margin-top: 24px; }
-  .contact-note { margin-top: 24px; font-size: .8rem; color: var(--color-text-muted); }
-  .email-link { overflow-wrap: anywhere; }
-  @media (max-width: 1100px) { .hero-bottom, .section-intro, .audience { gap: 40px; } .partner-steps { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 767px) {
-    .partner-wrap { padding-inline: 24px; }
-    .partner-hero { padding-block: 40px 48px; }
-    .hero-bottom, .section-intro, .audience, .philosophy-inner, .faq-section { grid-template-columns: 1fr; gap: 28px; }
-    .hero-bottom { margin-top: 28px; }
-    .hero-note { margin-top: 12px; padding-left: 20px; }
-    .hero-note p { font-size: 1.4rem; }
-    .partner-lead { font-size: 1.1rem; }
-    .partner-section { padding-block: 40px; }
-    .collaboration-modes { grid-template-columns: 1fr; }
-    .collaboration-modes article:first-child { padding-right: 0; border-right: 0; border-bottom: 1px solid var(--color-border); }
-    .collaboration-modes article:last-child { padding-left: 0; }
-    .areas-list article { grid-template-columns: 1fr; gap: 14px; }
-    .other-work { flex-direction: column; align-items: start; gap: 12px; }
-    .partner-steps { grid-template-columns: 1fr; gap: 20px; }
-    .partner-steps p { margin-top: 4px; }
-    .philosophy { padding-block: 40px; }
-    .partner-contact { padding-block: 32px 64px; }
+  summary::-webkit-details-marker {
+    display: none;
   }
 </style>
+
+<script>
+  const partnerTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-partner-tab]'));
+  const partnerPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-partner-panel]'));
+
+  function activatePartnerTab(targetId: string) {
+    partnerTabs.forEach((tab) => {
+      const isSelected = tab.dataset.partnerTab === targetId;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.classList.toggle('bg-[#F5F6F0]', isSelected);
+      tab.classList.toggle('text-[#141D16]', isSelected);
+      tab.classList.toggle('text-[#DCE8DC]/80', !isSelected);
+      tab.classList.toggle('hover:text-[#F5F6F0]', !isSelected);
+    });
+
+    partnerPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.partnerPanel !== targetId;
+    });
+  }
+
+  partnerTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.partnerTab) activatePartnerTab(tab.dataset.partnerTab);
+    });
+
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const nextIndex = event.key === 'ArrowRight'
+        ? (index + 1) % partnerTabs.length
+        : (index - 1 + partnerTabs.length) % partnerTabs.length;
+      const nextTab = partnerTabs[nextIndex];
+      if (nextTab?.dataset.partnerTab) {
+        activatePartnerTab(nextTab.dataset.partnerTab);
+        nextTab.focus();
+      }
+    });
+  });
+</script>
