@@ -1,16 +1,29 @@
 ---
 import { Image } from 'astro:assets';
+import maquillajesLuanaScreen from '../assets/screens/maquillajes-luana.webp';
 import mariaBeachScreen from '../assets/screens/maria-beach.webp';
 import turnosScreen from '../assets/screens/demo-turnos.webp';
-import catalogoScreen from '../assets/screens/demo-catalogo.webp';
+import { siteConfig } from '../data/siteConfig';
 
 const stageItems = [
   {
+    id: 'luana',
+    tabLabel: 'Tienda online',
+    title: 'Maquillajes Luana',
+    subtitle: 'E-commerce PWA en producción · Firebase + panel admin',
+    summary: 'Catálogo activo con buscador, carrito, pedido armado por WhatsApp y panel privado para cargar productos y fotos desde el celular.',
+    url: 'https://flitzfa.github.io/web-luani/',
+    cta: 'Visitar tienda',
+    screen: maquillajesLuanaScreen,
+    alt: 'Portada móvil de la tienda online Maquillajes Luana con catálogo activo y carrito.',
+    tint: '#3A1E2B',
+  },
+  {
     id: 'parador',
-    tabLabel: 'Web de negocio',
+    tabLabel: 'Web + Panel admin',
     title: 'María Beach',
-    subtitle: 'Parador de playa en Ituzaingó, Corrientes',
-    summary: 'Propuesta, agenda, cómo llegar y consultas por WhatsApp en un sitio pensado para el celular.',
+    subtitle: 'Parador de playa en Corrientes · Supabase + Vercel',
+    summary: 'Sitio completo para celular con agenda y consultas por WhatsApp, más panel privado para actualizar galerías y fotos por sección.',
     url: 'https://www.paradormariabeach.com.ar/',
     cta: 'Visitar sitio',
     screen: mariaBeachScreen,
@@ -29,18 +42,6 @@ const stageItems = [
     alt: 'Demo móvil del sistema de turnos de Estudio Pausa.',
     tint: '#273E34',
   },
-  {
-    id: 'catalogo',
-    tabLabel: 'Catálogo y pedidos',
-    title: 'Miga & Materia',
-    subtitle: 'Demo interactiva con pedido a WhatsApp',
-    summary: 'El cliente recorre productos, elige variantes y te envía el pedido armado por WhatsApp.',
-    url: 'https://catalogo.flitzfa.com.ar/',
-    cta: 'Probar demo',
-    screen: catalogoScreen,
-    alt: 'Demo móvil del catálogo de Miga & Materia.',
-    tint: '#2A3F2F',
-  },
 ];
 ---
 
@@ -53,29 +54,61 @@ const stageItems = [
   <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
     <!-- Centered Monumental Headline & Concise Copy -->
     <div class="max-w-5xl mx-auto text-center">
+      <p
+        class="hero-rise mb-5 type-sm font-medium text-[#9BB89E] tracking-wide"
+        style="--d: 0ms"
+      >
+        Fabricio Enriquez · Desarrollo web, automatización e IA · Buenos Aires
+      </p>
+
       <h1
         id="hero-title"
         class="hero-rise font-serif font-medium text-[#F5F6F0] text-[clamp(2.85rem,7.2vw,6.25rem)] leading-[0.97] tracking-[-0.035em]"
         style="--d: 40ms"
       >
-        Webs a medida para comercios y negocios<span class="text-[#8CC096]">.</span>
+        Webs, sistemas y automatizaciones a medida<span class="text-[#8CC096]">.</span>
       </h1>
 
       <p
-        class="hero-rise mt-7 sm:mt-8 mx-auto max-w-[46ch] type-body text-[#DCE8DC]/90"
+        class="hero-rise mt-7 sm:mt-8 mx-auto max-w-[48ch] type-body text-[#DCE8DC]/90"
         style="--d: 140ms"
       >
-        Diseño tu sitio, catálogo o sistema de turnos desde cero y automatizo las tareas que hoy repetís a mano.
+        Construyo sitios, tiendas online y paneles desde cero, y automatizo tareas repetitivas con APIs e IA.
       </p>
 
-      <div class="hero-rise mt-8 sm:mt-10 flex justify-center" style="--d: 220ms">
+      <div class="hero-rise mt-8 sm:mt-10 flex flex-col items-center gap-4" style="--d: 220ms">
         <a
           href="#contacto"
           class="inline-flex min-h-12 items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#F5F6F0] text-[#141D16] type-sm font-semibold hover:bg-[#DCE8DC] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 shadow-sm"
         >
-          <span>Contame qué necesitás</span>
+          <span>Hablemos</span>
           <span class="text-[#375B3F]" aria-hidden="true">↓</span>
         </a>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 type-sm text-[#DCE8DC]/80">
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#8CC096]" aria-hidden="true"></span>
+            Disponible para equipos IT (remoto o Buenos Aires)
+          </span>
+          <span class="hidden sm:inline text-[#F5F6F0]/25" aria-hidden="true">·</span>
+          <a
+            href={siteConfig.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center text-[#F5F6F0] underline decoration-[#8CC096]/70 underline-offset-4 hover:decoration-[#8CC096]"
+          >
+            LinkedIn ↗
+          </a>
+          <span class="text-[#F5F6F0]/25" aria-hidden="true">·</span>
+          <a
+            href={siteConfig.contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center text-[#F5F6F0] underline decoration-[#8CC096]/70 underline-offset-4 hover:decoration-[#8CC096]"
+          >
+            GitHub ↗
+          </a>
+        </div>
       </div>
     </div>
 

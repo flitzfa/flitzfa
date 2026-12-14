@@ -48,9 +48,13 @@ export const methodologySteps: MethodologyStep[] = [
 
 export const technologiesUsed: string[] = [
   'JavaScript / TypeScript',
-  'Node.js',
-  'React / Astro',
+  'HTML / CSS / Tailwind',
+  'Node.js / Python',
+  'React / Astro / Vite',
+  'Firebase / Supabase',
+  'n8n / Playwright',
   'APIs & webhooks',
+  'Google Sheets / Vercel / Cloudflare DNS',
   'Git / GitHub',
   'IA aplicada'
 ];

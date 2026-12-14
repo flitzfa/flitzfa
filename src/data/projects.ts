@@ -19,20 +19,53 @@ export interface ProjectItem {
 
 export const projectsData: ProjectItem[] = [
   {
+    id: 'maquillajes-luana',
+    client: 'Maquillajes Luana',
+    rubro: 'Tienda online PWA · Panel admin · Cosmética',
+    tagline: 'Catálogo activo, carrito y gestión sin costo mensual.',
+    location: 'Buenos Aires · En producción',
+    story: 'Tienda instalable en uso real con catálogo en vivo, buscador, carrito y pedido armado por WhatsApp. Incluye un panel privado con login para gestionar productos, categorías y fotos desde el celular sobre Firebase Firestore, con subida automática de imágenes vía API de GitHub.',
+    technologies: ['JavaScript', 'Vite', 'PWA', 'Firebase Firestore', 'Firebase Auth', 'GitHub API'],
+    liveUrl: 'https://flitzfa.github.io/web-luani/',
+    palette: {
+      accent: '#9D174D',
+      bgPreview: '#F6ECF1',
+      badgeBg: '#F0DDE7',
+      badgeText: '#4A1228'
+    },
+    layoutReversed: false
+  },
+  {
     id: 'maria-beach',
     client: 'María Beach',
-    rubro: 'Parador de playa · Gastronomía · Eventos',
+    rubro: 'Parador de playa · Web + panel de administración',
     tagline: 'El río tiene su lugar.',
     location: 'Rincón Santa María · Ituzaingó, Corrientes',
     // TODO(Fabri): si conseguís una frase real de alguien de María Beach, cargala en `quote` y se muestra debajo de la historia.
-    story: 'Reuní la propuesta, la agenda, el mapa y las consultas en un recorrido pensado como un día en el parador: arranca de día, pasa por el atardecer y termina de noche.',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
+    story: 'Propuesta, agenda, mapa y consultas por WhatsApp en un recorrido pensado del día a la noche. Sumé un panel privado mobile-first para administrar galerías y fotos por sección con Supabase (Auth, Storage y RLS), endpoints serverless en Vercel y fallback automático.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Vercel Serverless'],
     liveUrl: 'https://www.paradormariabeach.com.ar/',
     palette: {
       accent: '#2A7B9B',
       bgPreview: '#EBF4F7',
       badgeBg: '#D8EFF8',
       badgeText: '#0F3445'
+    },
+    layoutReversed: true
+  },
+  {
+    id: 'prospeccion-automatica',
+    client: 'Sistema automático de prospección',
+    rubro: 'Automatización · Investigación · Organización comercial',
+    tagline: 'Negocios investigados y listos para contactar.',
+    location: 'Proyecto propio · Automatización',
+    story: 'Flujo automatizado que releva comercios, analiza su presencia digital con IA, prioriza candidatos por potencial y deja la lista ordenada en Google Sheets.',
+    technologies: ['Node.js', 'TypeScript', 'n8n', 'Webhooks', 'Google Sheets', 'IA aplicada'],
+    palette: {
+      accent: '#6F8F72',
+      bgPreview: '#E7EDE2',
+      badgeBg: '#DCE7D7',
+      badgeText: '#263B2B'
     },
     layoutReversed: false
   },
@@ -88,21 +121,5 @@ export const projectsData: ProjectItem[] = [
       badgeText: '#E2B66F'
     },
     layoutReversed: true
-  },
-  {
-    id: 'prospeccion-automatica',
-    client: 'Sistema automático de prospección',
-    rubro: 'Automatización · Investigación · Organización comercial',
-    tagline: 'Negocios investigados y listos para contactar.',
-    location: 'Proyecto propio · En desarrollo',
-    story: 'Flujo propio que busca comercios, los analiza con IA, los prioriza por potencial y deja la lista ordenada en Google Sheets.',
-    technologies: ['Node.js', 'TypeScript', 'Webhooks', 'Google Sheets', 'IA aplicada'],
-    palette: {
-      accent: '#6F8F72',
-      bgPreview: '#E7EDE2',
-      badgeBg: '#DCE7D7',
-      badgeText: '#263B2B'
-    },
-    layoutReversed: false
   }
 ];

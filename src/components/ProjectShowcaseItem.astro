@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import type { ProjectItem } from '../data/projects';
 import mariaBeachLogo from '../assets/projects/mariabeach-logo.png';
 import band620Photo from '../assets/projects/620-band.jpg';
+import maquillajesLuanaScreen from '../assets/screens/maquillajes-luana.webp';
 import mariaBeachScreen from '../assets/screens/maria-beach.webp';
 import band620Screen from '../assets/screens/620-trio.webp';
 import walterScreen from '../assets/screens/walter-zelaya.webp';
@@ -18,6 +19,10 @@ const { project } = Astro.props;
 const isReversed = project.layoutReversed;
 
 const showcases: Record<string, { screen: ImageMetadata; screenAlt: string; photo?: { src: ImageMetadata; alt: string }; logo?: boolean }> = {
+  'maquillajes-luana': {
+    screen: maquillajesLuanaScreen,
+    screenAlt: 'Portada móvil de Maquillajes Luana: catálogo de cosmética con productos destacados, precios, carrito de pedido y botón Explorar catálogo.',
+  },
   'maria-beach': {
     screen: mariaBeachScreen,
     screenAlt: 'Portada de la web de María Beach en un celular: el lema “El río tiene su lugar.” sobre una foto del atardecer en el río, con los botones “Conocé María” y “Hacé tu consulta”.',

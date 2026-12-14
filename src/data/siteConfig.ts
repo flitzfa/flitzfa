@@ -43,7 +43,7 @@ export const siteConfig: SiteConfig = {
     name: 'Fabricio Enriquez',
     nickname: 'flitzfa',
     availableForWork: true,
-    availabilityText: 'Tomando proyectos freelance',
+    availabilityText: 'Disponible para equipos IT y proyectos freelance',
   },
   contact: {
     email: 'hola@flitzfa.com.ar',
@@ -55,10 +55,10 @@ export const siteConfig: SiteConfig = {
     location: 'Buenos Aires, Argentina',
   },
   seo: {
-    title: 'flitzfa. — Webs y soluciones digitales para negocios',
-    description: 'Soy Fabricio Enriquez. Hago webs y soluciones digitales para comercios y pymes de Buenos Aires, desde una página simple hasta un sitio con catálogo, turnos o pedidos, y automatizo tareas repetitivas.',
+    title: 'flitzfa. — Fabricio Enriquez · Desarrollo web, automatización y sistemas',
+    description: 'Soy Fabricio Enriquez (Buenos Aires). Desarrollo webs, tiendas online, paneles con Firebase/Supabase y automatizaciones con IA. Disponible para equipos IT y proyectos a medida.',
     image: '/assets/brand/og-share.jpg',
-    imageAlt: 'flitzfa. — Webs y soluciones digitales para negocios',
+    imageAlt: 'flitzfa. — Webs, automatización y soluciones digitales',
   },
   nav: [
     { label: 'Proyectos', href: '#proyectos' },
