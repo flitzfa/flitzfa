@@ -36,6 +36,20 @@ import { siteConfig } from '../data/siteConfig';
         Google Maps
       </a>
       <a
+        href="/staging"
+        aria-current={Astro.url.pathname.replace(/\/$/, '') === '/staging' ? 'page' : undefined}
+        class="inline-flex min-h-11 items-center hover:text-[#141D16]"
+      >
+        Staging IA
+      </a>
+      <a
+        href="/moda-ia"
+        aria-current={Astro.url.pathname.replace(/\/$/, '') === '/moda-ia' ? 'page' : undefined}
+        class="inline-flex min-h-11 items-center hover:text-[#141D16]"
+      >
+        Moda IA
+      </a>
+      <a
         href="/partners"
         aria-current={Astro.url.pathname.replace(/\/$/, '') === '/partners' ? 'page' : undefined}
         class="inline-flex min-h-11 items-center hover:text-[#141D16]"

@@ -1,0 +1,393 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const navigation = [
+  { label: 'Antes y después', href: '#comparador' },
+  { label: 'Planes', href: '#planes' },
+  { label: 'Cómo funciona', href: '#proceso' },
+  { label: 'Preguntas', href: '#preguntas' },
+  { label: 'Moda IA', href: '/moda-ia' },
+];
+
+const waBase = siteConfig.contact.whatsapp;
+const waLink = (msg: string) => `${waBase}?text=${encodeURIComponent(msg)}`;
+
+const packages = [
+  {
+    id: 'propiedad',
+    tabLabel: '1 Propiedad (24 hs)',
+    name: 'Pack Propiedad Lista en 24 hs',
+    price: '$95.000',
+    paymentNote: 'Pago único · 50% al iniciar y 50% al entregar',
+    summary:
+      'Ideal para departamentos vacíos u oscuros publicados en Zonaprop y Argenprop que necesitan levantar consultas sin pagar alquiler de muebles físicos.',
+    ctaLabel: 'Pedir muestra gratis de 1 ambiente',
+    ctaHref: waLink('Hola Fabricio! Quiero probar una muestra gratis de Home Staging Virtual en 1 ambiente para mi inmobiliaria.'),
+    includes: [
+      'Hasta 8 ambientes amoblados virtualmente con estricta fidelidad arquitectónica',
+      'Preservación total de ventanas, aberturas, pisos, paredes y luz natural original',
+      '1 Reel vertical (Antes / Después) de 15 segundos listo para Instagram y WhatsApp',
+      'Corrección de luz, color y enderezado de perspectiva en todas las fotos',
+      'Entrega en alta resolución lista para Zonaprop, Argenprop y MercadoLibre Inmuebles',
+    ],
+  },
+  {
+    id: 'cartera',
+    tabLabel: 'Pack 4 Propiedades',
+    name: 'Pack Cartera Inmobiliaria (4 Propiedades)',
+    price: '$280.000',
+    paymentNote: 'Pago único · $70.000 por propiedad (ahorrás $100.000)',
+    summary:
+      'Para inmobiliarias y desarrolladoras con varias unidades vacías o a estrenar que quieren renovar su cartera entera con estética coherente.',
+    ctaLabel: 'Consultar Pack 4 Propiedades',
+    ctaHref: waLink('Hola Fabricio! Me interesa el Pack de 4 Propiedades de Home Staging Virtual ($280.000).'),
+    includes: [
+      'Hasta 32 fotos amobladas virtualmente repartidas entre 4 propiedades (crédito flexible por 60 días)',
+      '4 Reels verticales Antes / Después personalizados para redes y estados de WhatsApp',
+      'Selección de estilo por unidad (nórdico cálido, contemporáneo, clásico porteño o minimalista)',
+      'Prioridad de entrega en 24 hs hábiles por propiedad',
+    ],
+  },
+];
+
+const steps = [
+  [
+    'Me pasás las fotos vacías',
+    'Sirven las mismas fotos que ya tenés publicadas en Zonaprop o sacadas con celular bien iluminadas.',
+  ],
+  [
+    'Amoblamos sin alterar la arquitectura',
+    'Respetamos cada ventana, abertura, zócalo y dirección del piso para que al visitar el depto el comprador reconozca el espacio real.',
+  ],
+  [
+    'Recibís fotos + Reel en 24 hs',
+    'Te entrego la galería en alta resolución más el video vertical Antes/Después listo para publicar.',
+  ],
+];
+
+const faqs = [
+  [
+    '¿Se altera la estructura real del departamento?',
+    'No. Nunca movemos ventanas, no cambiamos pisos ni agregamos puertas que no existen. El amoblamiento respeta la geometría y la luz real del ambiente para generar confianza cuando el interesado va a visitarlo.',
+  ],
+  [
+    '¿Puedo ver una muestra antes de pagar el pack?',
+    'Sí. Si sos corredor o inmobiliaria, mandame 1 foto de un ambiente vacío por WhatsApp y te devuelvo la prueba sin cargo para que evalúes la calidad real.',
+  ],
+  [
+    '¿Conviene dejar también la foto vacía en el aviso?',
+    'Sí, es la mejor práctica en Argentina: ponés la foto amoblada como portada (multiplica los clics en Zonaprop) y dejás la foto vacía al lado aclarando "Amoblamiento virtual de referencia".',
+  ],
+  [
+    '¿Sirve también para alquileres temporarios o departamentos a estrenar?',
+    'Sí, funciona excelente tanto para venta de usados vacíos como para unidades a estrenar de pozo que todavía no tienen mobiliario.',
+  ],
+];
+---
+
+<Layout
+  title="Home Staging Virtual con IA en 24 hs para Inmobiliarias | flitzfa."
+  description="Amoblamiento virtual fotorealista y Reel Antes/Después para inmobiliarias en Argentina. Respetamos ventanas, pisos y perspectiva real. Entrega en 24 hs · flitzfa."
+>
+  <Navbar items={navigation} overlayHero />
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- Hero + Interactive Before/After Slider -->
+    <section
+      id="comparador"
+      class="relative w-full overflow-hidden bg-[#1A2E20] text-[#F5F6F0] pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+      aria-labelledby="staging-title"
+      style="background-image: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(79, 122, 89, 0.34), transparent 70%);"
+    >
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="max-w-5xl mx-auto text-center">
+          <h1
+            id="staging-title"
+            class="hero-rise font-serif font-medium text-[#F5F6F0] text-[clamp(2.6rem,6.4vw,5.4rem)] leading-[0.98] tracking-[-0.035em]"
+            style="--d: 40ms"
+          >
+            Convertí deptos vacíos en avisos que reciben consultas<span class="text-[#8CC096]">.</span>
+          </h1>
+
+          <p
+            class="hero-rise mt-7 sm:mt-8 mx-auto max-w-[52ch] type-body text-[#DCE8DC]/90"
+            style="--d: 140ms"
+          >
+            Home Staging Virtual con fidelidad arquitectónica y Reel Antes/Después entregados en 24 hs, sin alquilar muebles ni alterar el espacio real.
+          </p>
+
+          <div class="hero-rise mt-8 sm:mt-10 flex justify-center" style="--d: 220ms">
+            <a
+              href={waLink('Hola Fabricio! Quiero pedir 1 muestra gratis de Home Staging Virtual para un departamento vacío.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#F5F6F0] text-[#141D16] type-sm font-semibold hover:bg-[#DCE8DC] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 shadow-sm"
+            >
+              <span>Pedir muestra gratis en 1 foto</span>
+              <span class="text-[#375B3F]" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Interactive Before / After Comparison Slider -->
+        <div class="hero-rise mt-14 sm:mt-16 max-w-4xl mx-auto" style="--d: 300ms">
+          <div class="rounded-3xl bg-[#223A29]/90 border border-[#F5F6F0]/14 p-4 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between gap-4 pb-4 text-[#DCE8DC]">
+              <span class="type-sm font-medium">Deslizá para comparar Antes y Después</span>
+              <span class="type-sm text-[#9BB89E]">Misma ventana, parquet y luz natural</span>
+            </div>
+
+            <div
+              id="ba-stage"
+              class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden select-none bg-[#141D16]"
+            >
+              <img
+                src="/assets/staging/living-despues.jpg"
+                alt="Living amoblado virtualmente preservando pisos y ventana original"
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+              <div
+                id="ba-before-wrap"
+                class="absolute inset-0 overflow-hidden"
+                style="clip-path: inset(0 50% 0 0);"
+              >
+                <img
+                  src="/assets/staging/living-antes.jpg"
+                  alt="Living vacío original antes del Home Staging Virtual"
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+              </div>
+
+              <div
+                id="ba-divider"
+                class="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[#F5F6F0] shadow-[0_0_12px_rgba(0,0,0,0.6)]"
+                style="left: 50%;"
+              >
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#F5F6F0] text-[#141D16] shadow-lg flex items-center justify-center font-bold type-sm">
+                  ↔
+                </div>
+              </div>
+
+              <span class="pointer-events-none absolute top-4 left-4 px-3 py-1 rounded-full bg-[#141D16]/75 text-[#F5F6F0] type-sm font-medium">
+                Antes (vacío)
+              </span>
+              <span class="pointer-events-none absolute top-4 right-4 px-3 py-1 rounded-full bg-[#1A2E20]/85 text-[#F5F6F0] type-sm font-medium">
+                Después (Staging 24 hs)
+              </span>
+
+              <input
+                id="ba-range"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Comparar imagen antes y después del Home Staging Virtual"
+                class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize m-0"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="planes" class="scroll-mt-24 py-20 sm:py-28 bg-[#FCFDF9] border-b border-[#D8DFD5]" aria-labelledby="staging-plans-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 items-end">
+          <div class="lg:col-span-7">
+            <h2 id="staging-plans-title" class="type-heading text-[#141D16]">
+              Precios cerrados en pesos, entrega en 24 hs<span class="text-[#4F7A59]">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="type-body text-[#515B53]">
+              Una fracción mínima del costo de un staging físico, con resultados listos para publicar mañana mismo.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#1A2E20] text-[#F5F6F0] p-6 sm:p-8 lg:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#F5F6F0]/12">
+            <div
+              role="tablist"
+              aria-label="Planes de Home Staging Virtual"
+              class="inline-flex flex-wrap self-start rounded-2xl sm:rounded-full bg-[#142419] p-1 border border-[#F5F6F0]/10 gap-1"
+            >
+              {packages.map((pkg, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`staging-tab-${pkg.id}`}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  aria-controls={`staging-panel-${pkg.id}`}
+                  data-staging-tab={pkg.id}
+                  class:list={[
+                    'px-4 sm:px-5 py-2 rounded-full type-sm font-medium cursor-pointer',
+                    idx === 0
+                      ? 'bg-[#F5F6F0] text-[#141D16]'
+                      : 'text-[#DCE8DC]/80 hover:text-[#F5F6F0]',
+                  ]}
+                >
+                  {pkg.tabLabel}
+                </button>
+              ))}
+            </div>
+            <span class="type-sm text-[#9BB89E]">Valores en pesos argentinos (ARS)</span>
+          </div>
+
+          <div class="mt-6 sm:mt-8">
+            {packages.map((pkg, idx) => (
+              <div
+                role="tabpanel"
+                id={`staging-panel-${pkg.id}`}
+                aria-labelledby={`staging-tab-${pkg.id}`}
+                data-staging-panel={pkg.id}
+                hidden={idx !== 0}
+                class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+              >
+                <div class="lg:col-span-5 space-y-4">
+                  <h3 class="type-heading text-[#F5F6F0]">{pkg.name}</h3>
+                  <div class="pt-1">
+                    <p class="font-serif text-[2.5rem] leading-none text-[#F5F6F0]">{pkg.price}</p>
+                    <p class="mt-2 type-sm text-[#9BB89E]">{pkg.paymentNote}</p>
+                  </div>
+                  <p class="type-body text-[#DCE8DC]/85 max-w-[44ch]">{pkg.summary}</p>
+                  <div class="pt-3">
+                    <a
+                      href={pkg.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-12 items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F5F6F0] text-[#141D16] type-sm font-semibold hover:bg-[#DCE8DC]"
+                    >
+                      <span>{pkg.ctaLabel}</span>
+                      <span class="text-[#375B3F]" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                  <p class="type-sm font-semibold text-[#9BB89E] mb-3">Qué incluye</p>
+                  <ul class="divide-y divide-[#F5F6F0]/14 border-y border-[#F5F6F0]/14">
+                    {pkg.includes.map((item) => (
+                      <li class="py-3.5 flex items-start gap-3 type-body text-[#F5F6F0]/95">
+                        <span class="text-[#8CC096] font-bold shrink-0" aria-hidden="true">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="proceso" class="scroll-mt-24 py-20 sm:py-28 bg-[#F5F6F0] border-b border-[#D8DFD5]" aria-labelledby="staging-process-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="mb-14">
+          <h2 id="staging-process-title" class="type-heading text-[#141D16]">
+            Cómo trabajamos en 24 horas<span class="text-[#4F7A59]">.</span>
+          </h2>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          {steps.map(([title, description], index) => (
+            <li class="border-t border-[#D8DFD5] pt-6 flex flex-col">
+              <span class="type-sm font-semibold text-[#375B3F] mb-3" aria-hidden="true">
+                {index + 1}.
+              </span>
+              <h3 class="type-body font-bold text-[#141D16] mb-2.5">{title}</h3>
+              <p class="type-body text-[#515B53]">{description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="preguntas" class="scroll-mt-24 py-20 sm:py-28 bg-[#FCFDF9]" aria-labelledby="staging-faq-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <h2 id="staging-faq-title" class="type-heading text-[#141D16]">
+            Preguntas frecuentes<span class="text-[#4F7A59]">.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-7 border-t border-[#D8DFD5] divide-y divide-[#D8DFD5]">
+          {faqs.map(([question, answer]) => (
+            <details class="group py-6">
+              <summary class="flex items-center justify-between gap-6 cursor-pointer list-none type-body font-semibold text-[#141D16] hover:text-[#375B3F]">
+                <span>{question}</span>
+                <span class="shrink-0 w-8 h-8 rounded-full border border-[#D8DFD5] flex items-center justify-center type-sm text-[#375B3F] transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-4 type-body text-[#515B53] max-w-[58ch]">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="scroll-mt-24 py-24 sm:py-28 bg-[#F5F6F0] border-t border-[#D8DFD5]" aria-labelledby="staging-contact-title">
+      <div class="max-w-3xl mx-auto px-6 text-center space-y-6">
+        <h2 id="staging-contact-title" class="type-heading text-[#141D16]">
+          Probá primero con 1 foto gratis<span class="text-[#4F7A59]">.</span>
+        </h2>
+        <p class="type-body text-[#515B53] max-w-[50ch] mx-auto">
+          Mandame el link de Zonaprop o una foto de un ambiente vacío por WhatsApp y te devuelvo la muestra sin cargo para que veas el nivel real.
+        </p>
+        <div class="pt-2">
+          <a
+            href={waLink('Hola Fabricio! Te paso una foto de una propiedad vacía para probar la muestra gratis de Home Staging Virtual:')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center gap-3 px-9 py-4 rounded-full bg-[#1A2E20] text-[#F5F6F0] type-body font-semibold hover:bg-[#141D16]"
+          >
+            <span>Mandar foto por WhatsApp</span>
+            <span class="text-[#8CC096]" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+</style>
+
+<script>
+  const range = document.getElementById('ba-range') as HTMLInputElement | null;
+  const beforeWrap = document.getElementById('ba-before-wrap');
+  const divider = document.getElementById('ba-divider');
+
+  function syncSlider() {
+    if (!range || !beforeWrap || !divider) return;
+    const val = Number(range.value);
+    beforeWrap.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    divider.style.left = `${val}%`;
+  }
+  range?.addEventListener('input', syncSlider);
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-staging-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-staging-panel]'));
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.stagingTab;
+      tabs.forEach((t) => {
+        const sel = t.dataset.stagingTab === target;
+        t.setAttribute('aria-selected', String(sel));
+        t.classList.toggle('bg-[#F5F6F0]', sel);
+        t.classList.toggle('text-[#141D16]', sel);
+        t.classList.toggle('text-[#DCE8DC]/80', !sel);
+      });
+      panels.forEach((p) => { p.hidden = p.dataset.stagingPanel !== target; });
+    });
+  });
+</script>
