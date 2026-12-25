@@ -1,0 +1,513 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const navigation = [
+  { label: 'Planes', href: '#planes' },
+  { label: 'Cómo funciona', href: '#proceso' },
+  { label: 'Cuál elegir', href: '#comparativa' },
+  { label: 'Preguntas', href: '#preguntas' },
+  { label: 'Partners', href: '/partners' },
+];
+
+const waBase = siteConfig.contact.whatsapp;
+const waLink = (msg: string) => `${waBase}?text=${encodeURIComponent(msg)}`;
+
+const packages = [
+  {
+    id: 'tiendanube',
+    tabLabel: 'Tiendanube 72 hs',
+    kicker: 'Más elegido por marcas de producto',
+    name: 'Armado de Tiendanube en 72 hs',
+    price: '$340.000',
+    paymentNote: 'Pago único · 50% al arrancar y 50% al publicar',
+    summary:
+      'Para marcas de indumentaria, accesorios, cosmética o deco que ya abrieron su Tiendanube (incluso en el Plan Inicial gratis) pero les quedó vacía o sin configurar.',
+    ctaLabel: 'Reservar Tiendanube en 72 hs',
+    ctaHref: waLink('Hola Fabricio! Me interesa el armado de Tiendanube en 72 hs. Te cuento sobre mi marca:'),
+    includes: [
+      'Diseño completo con banners a medida (desktop y celular) usando tus fotos y colores',
+      'Carga inicial de hasta 20 productos con categorías, talles/variantes y precios',
+      'Configuración de cobros (Mercado Pago, transferencia con descuento y cuotas)',
+      'Configuración de envíos (Andreani, Correo Argentino, moto o retiro en local)',
+      'Conexión de dominio propio, Pixel de Meta y catálogo para Instagram Shopping',
+      'Video corto paso a paso para que puedas cargar productos nuevos sin depender de nadie',
+    ],
+  },
+  {
+    id: 'landing',
+    tabLabel: 'Landing 72 hs',
+    kicker: 'Ideal para campañas de Meta Ads y servicios',
+    name: 'Landing Page lista en 72 hs',
+    price: '$220.000',
+    paymentNote: 'Pago único · Sin abonos mensuales de hosting',
+    summary:
+      'Una página clara, rápida y diseñada para celular que convierte tráfico de Instagram, Meta Ads o Google en consultas directas a tu WhatsApp.',
+    ctaLabel: 'Reservar Landing en 72 hs',
+    ctaHref: waLink('Hola Fabricio! Me interesa una Landing Page en 72 hs. Te cuento sobre mi negocio:'),
+    includes: [
+      'Diseño a medida alineado a tu marca (sin plantillas genéricas lentas)',
+      'Estructura comercial probada: propuesta, beneficios, trabajos y preguntas frecuentes',
+      'Botones de contacto directo a WhatsApp con mensaje prearmado y formulario',
+      'Instalación de Pixel de Meta / Google Analytics para medir tus campañas',
+      'Conexión de dominio propio y publicación en hosting gratuito ($0 por mes)',
+      'Una ronda de ajustes incluida antes de publicar',
+    ],
+  },
+  {
+    id: 'catalogo',
+    tabLabel: 'Catálogo sin comisiones',
+    kicker: 'Alternativa $0 mensual para comercios',
+    name: 'Catálogo Web + Panel en 72 hs',
+    price: '$160.000',
+    paymentNote: 'Pago único · $0 por mes y 0% comisión por venta',
+    summary:
+      'Para emprendimientos, distribuidoras o locales que venden por WhatsApp y transferencia y no quieren pagar cuotas ni comisiones por venta.',
+    ctaLabel: 'Reservar Catálogo en 72 hs',
+    ctaHref: waLink('Hola Fabricio! Me interesa el Catálogo Web + Panel en 72 hs. Te cuento qué vendo:'),
+    includes: [
+      'Catálogo web ultra rápido pensado para abrir desde el link de Instagram o WhatsApp',
+      'Buscador, filtros por categoría y carrito que arma el pedido listo para tu WhatsApp',
+      'Panel o app simple para subir productos, cambiar precios y pausar stock desde el celular',
+      'Personalización completa con tu logo, tipografía y colores de marca',
+      'Sin comisiones por venta ni mensualidad de plataforma',
+      'Guía práctica para actualizar tu catálogo en segundos',
+    ],
+  },
+];
+
+const comparisonRows = [
+  {
+    label: 'Ideal si...',
+    tiendanube: 'Vendés a todo el país con tarjetas, cuotas y envíos automáticos.',
+    landing: 'Ofrecés servicios, corrés Meta Ads o necesitás una web profesional rápida.',
+    catalogo: 'Cerrás ventas por WhatsApp/transferencia y querés $0 de costo fijo.',
+  },
+  {
+    label: 'Costo mensual plataforma',
+    tiendanube: 'Plan Inicial gratis (0%) o plan pago de Tiendanube según volumen.',
+    landing: '$0 por mes (solo renovás tu dominio anual si usás .com.ar).',
+    catalogo: '$0 por mes y 0% comisión por venta.',
+  },
+  {
+    label: 'Plazo de entrega',
+    tiendanube: '72 hs hábiles desde recibir fotos, logo y accesos.',
+    landing: '72 hs hábiles desde recibir textos base y fotos.',
+    catalogo: '72 hs hábiles desde recibir lista de productos y fotos.',
+  },
+  {
+    label: 'Inversión única',
+    tiendanube: '$340.000 ARS',
+    landing: '$220.000 ARS',
+    catalogo: '$160.000 ARS',
+  },
+];
+
+const timeline = [
+  [
+    'Día 1 · Arranque (24 hs)',
+    'Definimos el plan por WhatsApp, recibo tu logo, fotos, precios y accesos, y armo la estructura completa.',
+  ],
+  [
+    'Día 2 · Revisión en vivo (48 hs)',
+    'Te paso el link funcionando en tu celular para que pruebes el diseño, los textos, los envíos y los botones.',
+  ],
+  [
+    'Día 3 · Publicación (72 hs)',
+    'Aplicamos tus ajustes, conectamos dominio y Pixel, y te entrego todo publicado con una guía breve para manejarlo.',
+  ],
+];
+
+const faqs = [
+  [
+    '¿Realmente queda lista en 72 horas?',
+    'Sí, 72 horas hábiles contadas desde que me enviás el material base (logo, fotos de productos/servicios, precios y accesos). Por eso trabajo con cupos semanales acotados: cuando reservás turno, esos tres días quedan dedicados a tu proyecto.',
+  ],
+  [
+    '¿Cómo es la forma de pago?',
+    'Se abona 50% al reservar el turno y arrancar el proyecto, y el 50% restante recién cuando ves la tienda o landing terminada y lista para publicar. Acepto transferencia bancaria o Mercado Pago.',
+  ],
+  [
+    '¿Tengo que pagar Tiendanube todos los meses?',
+    'No necesariamente. Tiendanube tiene un Plan Inicial gratuito en Argentina (solo cobra costo por transacción cuando vendés) y también planes pagos si necesitás funciones extra. Armamos tu tienda sobre el plan que mejor cierre con tu momento actual.',
+  ],
+  [
+    '¿Qué pasa si todavía no tengo dominio .com.ar o .com?',
+    'Te guío paso a paso para registrarlo a tu nombre en NIC.ar (así siempre es 100% tuyo) y yo me encargo de toda la configuración técnica de DNS para conectarlo.',
+  ],
+  [
+    '¿Qué necesito enviarte para empezar?',
+    'Tu logo (o nombre de marca), las fotos que ya tengas, una lista simple de productos o servicios con precios, y los datos de contacto/envío. Si algo te falta ordenar, te ayudo a bajarlo a tierra antes de arrancar.',
+  ],
+  [
+    '¿Trabajás también con estudios de fotos, diseñadores o community managers?',
+    'Sí. Si manejás marcas y querés ofrecer armado de Tiendanube o landings en 72 hs a tus clientes, podemos trabajar en marca blanca o por derivación con comisión. Podés ver las modalidades en /partners.',
+  ],
+];
+---
+
+<Layout
+  title="Tu Tiendanube o Landing lista en 72 hs | flitzfa."
+  description="Armado de Tiendanube, Landings para Meta Ads y Catálogos Web sin comisiones entregados en 72 horas hábiles. Precio claro, sin vueltas · flitzfa (Buenos Aires)."
+>
+  <Navbar items={navigation} overlayHero />
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- Hero + Interactive 3-Plan Stage -->
+    <section
+      id="planes"
+      class="relative w-full overflow-hidden bg-[#1A2E20] text-[#F5F6F0] pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+      aria-labelledby="offer-title"
+      style="background-image: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(79, 122, 89, 0.34), transparent 70%);"
+    >
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="max-w-5xl mx-auto text-center">
+          <p class="hero-rise type-sm font-medium text-[#9BB89E] mb-5" style="--d: 0ms">
+            Precio cerrado · Entrega en 72 hs hábiles · Buenos Aires y remoto
+          </p>
+
+          <h1
+            id="offer-title"
+            class="hero-rise font-serif font-medium text-[#F5F6F0] text-[clamp(2.6rem,6.5vw,5.4rem)] leading-[0.98] tracking-[-0.035em]"
+            style="--d: 60ms"
+          >
+            Tu tienda online o landing lista en 72 hs<span class="text-[#8CC096]">.</span>
+          </h1>
+
+          <p
+            class="hero-rise mt-7 sm:mt-8 mx-auto max-w-[52ch] type-body text-[#DCE8DC]/90"
+            style="--d: 140ms"
+          >
+            Sin meses de idas y vueltas ni plantillas a medio armar. Dejamos tu Tiendanube vestida como marca grande, tu catálogo sin comisiones o tu landing lista para recibir campañas.
+          </p>
+
+          <div class="hero-rise mt-8 sm:mt-10 flex flex-wrap justify-center gap-4" style="--d: 220ms">
+            <a
+              href={waLink('Hola Fabricio! Vi los planes de 72 hs en tu web y quiero consultar disponibilidad para mi marca.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#F5F6F0] text-[#141D16] type-sm font-semibold hover:bg-[#DCE8DC] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 shadow-sm"
+            >
+              <span>Consultar turno por WhatsApp</span>
+              <span class="text-[#375B3F]" aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="#comparativa"
+              class="inline-flex min-h-12 items-center gap-2 px-6 py-3.5 rounded-full border border-[#F5F6F0]/25 text-[#F5F6F0] type-sm font-medium hover:bg-[#F5F6F0]/10"
+            >
+              <span>Comparar opciones</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Package Selector -->
+        <div
+          class="hero-rise mt-14 sm:mt-16 lg:mt-20 max-w-5xl mx-auto rounded-3xl bg-[#223A29]/90 border border-[#F5F6F0]/12 p-6 sm:p-8 lg:p-10 shadow-2xl"
+          style="--d: 300ms"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#F5F6F0]/12">
+            <div
+              role="tablist"
+              aria-label="Planes disponibles en 72 horas"
+              class="inline-flex flex-wrap self-start rounded-2xl sm:rounded-full bg-[#142419] p-1 border border-[#F5F6F0]/10 gap-1"
+            >
+              {packages.map((pkg, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`plan-tab-${pkg.id}`}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  aria-controls={`plan-panel-${pkg.id}`}
+                  data-plan-tab={pkg.id}
+                  class:list={[
+                    'px-4 sm:px-5 py-2 rounded-full type-sm font-medium cursor-pointer',
+                    idx === 0
+                      ? 'bg-[#F5F6F0] text-[#141D16]'
+                      : 'text-[#DCE8DC]/80 hover:text-[#F5F6F0]',
+                  ]}
+                >
+                  {pkg.tabLabel}
+                </button>
+              ))}
+            </div>
+
+            <span class="type-sm text-[#9BB89E]">Valores en pesos argentinos (ARS)</span>
+          </div>
+
+          <div class="mt-6 sm:mt-8">
+            {packages.map((pkg, idx) => (
+              <div
+                role="tabpanel"
+                id={`plan-panel-${pkg.id}`}
+                aria-labelledby={`plan-tab-${pkg.id}`}
+                data-plan-panel={pkg.id}
+                hidden={idx !== 0}
+                class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+              >
+                <div class="lg:col-span-5 space-y-4">
+                  <p class="type-sm font-medium text-[#8CC096]">{pkg.kicker}</p>
+                  <h2 class="type-heading text-[#F5F6F0]">{pkg.name}</h2>
+                  <div class="pt-1">
+                    <p class="font-serif text-[2.5rem] leading-none text-[#F5F6F0]">{pkg.price}</p>
+                    <p class="mt-2 type-sm text-[#9BB89E]">{pkg.paymentNote}</p>
+                  </div>
+                  <p class="type-body text-[#DCE8DC]/85 max-w-[44ch]">{pkg.summary}</p>
+                  <div class="pt-3">
+                    <a
+                      href={pkg.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-12 items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F5F6F0] text-[#141D16] type-sm font-semibold hover:bg-[#DCE8DC]"
+                    >
+                      <span>{pkg.ctaLabel}</span>
+                      <span class="text-[#375B3F]" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                  <p class="type-sm font-semibold text-[#9BB89E] mb-3">Qué incluye el paquete</p>
+                  <ul class="divide-y divide-[#F5F6F0]/14 border-y border-[#F5F6F0]/14">
+                    {pkg.includes.map((item) => (
+                      <li class="py-3.5 flex items-start gap-3 type-body text-[#F5F6F0]/95">
+                        <span class="text-[#8CC096] font-bold shrink-0" aria-hidden="true">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparativa" class="scroll-mt-24 py-20 sm:py-28 bg-[#FCFDF9] border-b border-[#D8DFD5]" aria-labelledby="compare-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 sm:mb-16 items-end">
+          <div class="lg:col-span-7">
+            <h2 id="compare-title" class="type-heading text-[#141D16]">
+              ¿Cuál te conviene según cómo vendés?<span class="text-[#4F7A59]">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="type-body text-[#515B53] max-w-[50ch]">
+              No existe una única opción correcta: elegimos la herramienta que mejor acompaña tu forma real de cobrar y entregar.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border-y border-[#D8DFD5]">
+          <table class="w-full min-w-[680px] text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#D8DFD5] text-[#141D16]">
+                <th class="py-5 pr-6 type-sm font-semibold text-[#515B53] w-48">Criterio</th>
+                <th class="py-5 px-4 type-body font-bold">Tiendanube 72 hs</th>
+                <th class="py-5 px-4 type-body font-bold">Landing 72 hs</th>
+                <th class="py-5 pl-4 type-body font-bold">Catálogo sin comisiones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#D8DFD5]">
+              {comparisonRows.map((row) => (
+                <tr>
+                  <th scope="row" class="py-5 pr-6 type-sm font-semibold text-[#375B3F] align-top">
+                    {row.label}
+                  </th>
+                  <td class="py-5 px-4 type-sm text-[#141D16] align-top">{row.tiendanube}</td>
+                  <td class="py-5 px-4 type-sm text-[#141D16] align-top">{row.landing}</td>
+                  <td class="py-5 pl-4 type-sm text-[#141D16] align-top">{row.catalogo}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 72h Timeline Band -->
+    <section id="proceso" class="scroll-mt-24 py-20 sm:py-28 bg-[#1A2E20] text-[#F5F6F0]" aria-labelledby="timeline-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-14 items-end">
+          <div class="lg:col-span-7">
+            <h2 id="timeline-title" class="type-heading text-[#F5F6F0]">
+              Cómo pasamos de cero a publicada en 3 días<span class="text-[#8CC096]">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="type-body text-[#DCE8DC]/85 max-w-[48ch]">
+              Un proceso simple y predecible: sabés exactamente qué pasa cada día y cuándo salís online.
+            </p>
+          </div>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          {timeline.map(([title, description], index) => (
+            <li class="border-t border-[#F5F6F0]/20 pt-6 flex flex-col">
+              <span class="type-sm font-semibold text-[#8CC096] mb-3" aria-hidden="true">
+                0{index + 1}
+              </span>
+              <h3 class="type-body font-bold text-[#F5F6F0] mb-2.5">{title}</h3>
+              <p class="type-sm text-[#DCE8DC]/85">{description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Partners Callout -->
+    <section class="py-16 sm:py-20 bg-[#F5F6F0] border-b border-[#D8DFD5]" aria-labelledby="agencies-note-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="space-y-3 max-w-[60ch]">
+          <p class="type-sm font-semibold text-[#375B3F]">Estudios de fotos, diseñadores y community managers</p>
+          <h2 id="agencies-note-title" class="type-heading text-[#141D16]">
+            ¿Tus clientes te piden Tiendanube o landing después de hacer las fotos o el branding?
+          </h2>
+          <p class="type-body text-[#515B53]">
+            Podemos trabajar estos mismos paquetes de 72 hs en modalidad white label (detrás de tu marca) o por derivación con comisión clara.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-4 shrink-0">
+          <a
+            href="/partners"
+            class="inline-flex min-h-12 items-center gap-2 px-7 py-3.5 rounded-full bg-[#1A2E20] text-[#F5F6F0] type-sm font-semibold hover:bg-[#141D16]"
+          >
+            <span>Ver modalidad Partners</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/#proyectos"
+            class="inline-flex min-h-12 items-center gap-2 px-6 py-3.5 rounded-full border border-[#D8DFD5] bg-[#FCFDF9] text-[#141D16] type-sm font-semibold hover:border-[#4F7A59]"
+          >
+            <span>Ver trabajos publicados</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="preguntas" class="scroll-mt-24 py-20 sm:py-28" aria-labelledby="faq-72-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <h2 id="faq-72-title" class="type-heading text-[#141D16]">
+            Preguntas frecuentes<span class="text-[#4F7A59]">.</span>
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 border-t border-[#D8DFD5] divide-y divide-[#D8DFD5]">
+          {faqs.map(([question, answer]) => (
+            <details class="group py-6">
+              <summary class="flex items-center justify-between gap-6 cursor-pointer list-none type-body font-semibold text-[#141D16] hover:text-[#375B3F]">
+                <span>{question}</span>
+                <span
+                  class="shrink-0 w-8 h-8 rounded-full border border-[#D8DFD5] flex items-center justify-center type-sm text-[#375B3F] transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 type-body text-[#515B53] max-w-[58ch]">
+                {answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contacto" class="scroll-mt-24 py-24 sm:py-32 bg-[#FCFDF9] border-t border-[#D8DFD5]" aria-labelledby="offer-contact-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mx-auto text-center space-y-8">
+          <h2 id="offer-contact-title" class="type-heading text-[#141D16]">
+            Contame qué vendés y te digo qué te conviene<span class="text-[#4F7A59]">.</span>
+          </h2>
+
+          <p class="type-body text-[#515B53] max-w-[50ch] mx-auto">
+            Escribime por WhatsApp con el link de tu Instagram o una idea breve. Te respondo en el día con disponibilidad para esta semana.
+          </p>
+
+          <div class="pt-2 flex justify-center">
+            <a
+              href={waLink('Hola Fabricio! Quiero consultar por el armado en 72 hs para mi negocio.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Consultar por WhatsApp (abre en una nueva pestaña)"
+              class="group inline-flex min-h-12 items-center gap-3 px-9 py-4 rounded-full bg-[#1A2E20] text-[#F5F6F0] type-body font-semibold hover:bg-[#141D16] shadow-sm hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+            >
+              <span>Escribir por WhatsApp</span>
+              <span class="text-[#8CC096] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="pt-10 border-t border-[#D8DFD5] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 type-sm text-[#515B53]">
+            <span>
+              O por correo:
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                class="inline-flex min-h-11 items-center font-medium text-[#141D16] hover:text-[#375B3F] underline underline-offset-4 ml-1"
+              >
+                {siteConfig.contact.email}
+              </a>
+            </span>
+            <span class="hidden sm:inline text-[#D8DFD5]" aria-hidden="true">/</span>
+            <span>Atención directa con Fabricio · Buenos Aires · Trabajo remoto</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+<script>
+  const planTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-plan-tab]'));
+  const planPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-plan-panel]'));
+
+  function activatePlanTab(targetId: string) {
+    planTabs.forEach((tab) => {
+      const isSelected = tab.dataset.planTab === targetId;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.classList.toggle('bg-[#F5F6F0]', isSelected);
+      tab.classList.toggle('text-[#141D16]', isSelected);
+      tab.classList.toggle('text-[#DCE8DC]/80', !isSelected);
+      tab.classList.toggle('hover:text-[#F5F6F0]', !isSelected);
+    });
+
+    planPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.planPanel !== targetId;
+    });
+  }
+
+  planTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.planTab) activatePlanTab(tab.dataset.planTab);
+    });
+
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const nextIndex = event.key === 'ArrowRight'
+        ? (index + 1) % planTabs.length
+        : (index - 1 + planTabs.length) % planTabs.length;
+      const nextTab = planTabs[nextIndex];
+      if (nextTab?.dataset.planTab) {
+        activatePlanTab(nextTab.dataset.planTab);
+        nextTab.focus();
+      }
+    });
+  });
+</script>
