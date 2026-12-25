@@ -1,0 +1,408 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const navigation = [
+  { label: 'Planes', href: '#planes' },
+  { label: 'Qué incluye', href: '#incluye' },
+  { label: 'Cómo funciona', href: '#proceso' },
+  { label: 'Preguntas', href: '#preguntas' },
+  { label: 'Planes 72 hs', href: '/72hs' },
+];
+
+const waBase = siteConfig.contact.whatsapp;
+const waLink = (msg: string) => `${waBase}?text=${encodeURIComponent(msg)}`;
+
+const packages = [
+  {
+    id: 'maps-pro',
+    tabLabel: 'Optimización Google Maps',
+    name: 'Ficha Google Maps Pro + Cartel QR de Reseñas',
+    price: '$120.000',
+    paymentNote: 'Pago único · 50% al iniciar y 50% al entregar (72 hs hábiles)',
+    summary:
+      'Para comercios, consultorios, talleres, veterinarias y locales de barrio que hoy aparecen incompletos o abajo en Google Maps y pierden llamados todos los días.',
+    ctaLabel: 'Quiero optimizar mi ficha',
+    ctaHref: waLink('Hola Fabricio! Quiero optimizar la ficha de Google Maps de mi negocio y sumar el cartel QR de reseñas. Mi negocio es:'),
+    includes: [
+      'Auditoría completa de tu ficha actual y de tus 3 competidores directos en el barrio',
+      'Reclamo o creación y guía de verificación oficial de tu Perfil de Empresa en Google',
+      'Elección estratégica de categoría principal, secundarias y zonas de cobertura',
+      'Redacción de descripción con palabras clave reales que busca la gente en tu zona',
+      'Carga ordenada de servicios/productos, horarios, WhatsApp, redes y fotos optimizadas',
+      'Cartel profesional con código QR listo para imprimir en mostrador y sumar reseñas 5 estrellas',
+    ],
+  },
+  {
+    id: 'maps-web',
+    tabLabel: 'Combo Maps + Landing 72 hs',
+    name: 'Google Maps Pro + Landing Page propia en 72 hs',
+    price: '$290.000',
+    paymentNote: 'Pago único · Ahorrás $50.000 vs contratar por separado',
+    summary:
+      'Cuando alguien te encuentra en Google Maps, el botón "Sitio web" multiplica la confianza y el posicionamiento. Dejamos tu ficha impecable y tu web propia conectada sin abonos mensuales.',
+    ctaLabel: 'Reservar Combo Maps + Web',
+    ctaHref: waLink('Hola Fabricio! Me interesa el Combo Google Maps Pro + Landing Page en 72 hs para mi negocio:'),
+    includes: [
+      'Todo lo incluido en la Optimización Google Maps Pro + Cartel QR de Reseñas',
+      'Landing Page rápida y optimizada para celular con tus servicios, mapa y botón a WhatsApp',
+      'Vinculación directa de tu nueva web en el Perfil de Empresa de Google (mejora tu ranking local)',
+      'Conexión de dominio propio y publicación en hosting gratuito ($0 por mes)',
+      'Guía práctica para responder reseñas y mantener tu ficha arriba sin pagar agencias',
+    ],
+  },
+];
+
+const deliverables = [
+  {
+    title: 'Aparecés cuando te buscan con intención real',
+    description:
+      'En Instagram la gente scrollea distraída; en Google Maps busca "veterinaria cerca", "odontólogo Ramos Mejía" o "taller mecánico abierto ahora". Estar en los primeros tres resultados convierte directo en llamados y mensajes.',
+  },
+  {
+    title: 'Ficha completa que genera confianza en 5 segundos',
+    description:
+      'Ordenamos categorías, horarios, teléfono/WhatsApp, servicios con descripción clara y fotos limpias para que el vecino elija tu local antes que uno con datos viejos o sin fotos.',
+  },
+  {
+    title: 'Cartel QR de reseñas listo para tu mostrador',
+    description:
+      'Te entrego el archivo en alta resolución (A5 / A6) con tu marca y un código QR que lleva directo a la pantalla de dejar 5 estrellas en Google. Cada cliente satisfecho sube tu posicionamiento en segundos.',
+  },
+  {
+    title: 'Sin abonos mensuales obligatorios',
+    description:
+      'El Perfil de Empresa de Google es 100% gratuito y queda siempre bajo tu cuenta de Gmail. Pagás una sola vez por la puesta a punto técnica, el material de reseñas y la guía para mantenerlo.',
+  },
+];
+
+const timeline = [
+  [
+    'Día 1 · Diagnóstico',
+    'Revisamos cómo aparecés hoy en Google Maps, qué buscan tus vecinos y qué están haciendo los 3 locales que salen arriba tuyo.',
+  ],
+  [
+    'Día 2 · Optimización completa',
+    'Ajustamos categorías, descripción local, servicios, atributos, fotos, enlaces a WhatsApp y dejamos tu ficha al 100%.',
+  ],
+  [
+    'Día 3 · Cartel QR y entrega',
+    'Te entrego tu ficha optimizada, el cartel QR de reseñas listo para imprimir y una guía corta de 5 minutos para seguir sumando puntos.',
+  ],
+];
+
+const faqs = [
+  [
+    '¿Tengo que darte la contraseña de mi Gmail?',
+    'No. Nunca te pido contraseñas. Te indico en 2 minutos cómo agregarme como administrador temporal desde tu Perfil de Empresa de Google, y al terminar te podés quedar como único propietario.',
+  ],
+  [
+    '¿Google cobra algo por aparecer en Google Maps?',
+    'No, el Perfil de Empresa de Google es gratuito. Lo que abonás es el trabajo único de auditoría, configuración técnica, redacción local, carga de servicios/fotos y el diseño de tu cartel QR de reseñas.',
+  ],
+  [
+    '¿Sirve si trabajo a domicilio o sin local a la calle?',
+    'Sí. Se configura como negocio con "área de servicio" (por ejemplo, partidos o barrios que cubrís) sin exponer la dirección exacta de tu casa.',
+  ],
+  [
+    '¿Cuánto tarda en verse el resultado?',
+    'La ficha renovada y el cartel QR quedan activos en 72 horas hábiles. Las mejoras de posicionamiento en búsquedas locales suelen notarse entre la segunda y la cuarta semana a medida que Google reindexa tus datos y sumás nuevas reseñas con el QR.',
+  ],
+];
+---
+
+<Layout
+  title="Optimización Google Maps y Cartel QR de Reseñas | flitzfa."
+  description="Posicioná tu comercio o consultorio en Google Maps con pago único. Ficha completa, palabras clave locales y cartel QR imprimible para sumar reseñas 5 estrellas · flitzfa."
+>
+  <Navbar items={navigation} overlayHero />
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- Hero + Plan Selector -->
+    <section
+      id="planes"
+      class="relative w-full overflow-hidden bg-[#1A2E20] text-[#F5F6F0] pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+      aria-labelledby="maps-title"
+      style="background-image: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(79, 122, 89, 0.34), transparent 70%);"
+    >
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="max-w-5xl mx-auto text-center">
+          <h1
+            id="maps-title"
+            class="hero-rise font-serif font-medium text-[#F5F6F0] text-[clamp(2.6rem,6.4vw,5.4rem)] leading-[0.98] tracking-[-0.035em]"
+            style="--d: 40ms"
+          >
+            Hacé que te encuentren primero en Google Maps<span class="text-[#8CC096]">.</span>
+          </h1>
+
+          <p
+            class="hero-rise mt-7 sm:mt-8 mx-auto max-w-[50ch] type-body text-[#DCE8DC]/90"
+            style="--d: 140ms"
+          >
+            Dejamos tu ficha de negocio impecable en 72 horas y te entregamos tu cartel QR listo para sumar reseñas 5 estrellas en el mostrador, con pago único.
+          </p>
+
+          <div class="hero-rise mt-8 sm:mt-10 flex justify-center" style="--d: 220ms">
+            <a
+              href={waLink('Hola Fabricio! Quiero revisar cómo aparece mi negocio hoy en Google Maps.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#F5F6F0] text-[#141D16] type-sm font-semibold hover:bg-[#DCE8DC] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 shadow-sm"
+            >
+              <span>Pedir diagnóstico gratis por WhatsApp</span>
+              <span class="text-[#375B3F]" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 2-Plan Stage -->
+        <div
+          class="hero-rise mt-14 sm:mt-16 lg:mt-20 max-w-5xl mx-auto rounded-3xl bg-[#223A29]/90 border border-[#F5F6F0]/12 p-6 sm:p-8 lg:p-10 shadow-2xl"
+          style="--d: 300ms"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#F5F6F0]/12">
+            <div
+              role="tablist"
+              aria-label="Opciones de Google Maps"
+              class="inline-flex flex-wrap self-start rounded-2xl sm:rounded-full bg-[#142419] p-1 border border-[#F5F6F0]/10 gap-1"
+            >
+              {packages.map((pkg, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`maps-tab-${pkg.id}`}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  aria-controls={`maps-panel-${pkg.id}`}
+                  data-maps-tab={pkg.id}
+                  class:list={[
+                    'px-4 sm:px-5 py-2 rounded-full type-sm font-medium cursor-pointer',
+                    idx === 0
+                      ? 'bg-[#F5F6F0] text-[#141D16]'
+                      : 'text-[#DCE8DC]/80 hover:text-[#F5F6F0]',
+                  ]}
+                >
+                  {pkg.tabLabel}
+                </button>
+              ))}
+            </div>
+
+            <span class="type-sm text-[#9BB89E]">Sin abonos mensuales · Entrega en 72 hs</span>
+          </div>
+
+          <div class="mt-6 sm:mt-8">
+            {packages.map((pkg, idx) => (
+              <div
+                role="tabpanel"
+                id={`maps-panel-${pkg.id}`}
+                aria-labelledby={`maps-tab-${pkg.id}`}
+                data-maps-panel={pkg.id}
+                hidden={idx !== 0}
+                class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+              >
+                <div class="lg:col-span-5 space-y-4">
+                  <h2 class="type-heading text-[#F5F6F0]">{pkg.name}</h2>
+                  <div class="pt-1">
+                    <p class="font-serif text-[2.5rem] leading-none text-[#F5F6F0]">{pkg.price}</p>
+                    <p class="mt-2 type-sm text-[#9BB89E]">{pkg.paymentNote}</p>
+                  </div>
+                  <p class="type-body text-[#DCE8DC]/85 max-w-[44ch]">{pkg.summary}</p>
+                  <div class="pt-3">
+                    <a
+                      href={pkg.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-12 items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F5F6F0] text-[#141D16] type-sm font-semibold hover:bg-[#DCE8DC]"
+                    >
+                      <span>{pkg.ctaLabel}</span>
+                      <span class="text-[#375B3F]" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                  <p class="type-sm font-semibold text-[#9BB89E] mb-3">Qué incluye</p>
+                  <ul class="divide-y divide-[#F5F6F0]/14 border-y border-[#F5F6F0]/14">
+                    {pkg.includes.map((item) => (
+                      <li class="py-3.5 flex items-start gap-3 type-body text-[#F5F6F0]/95">
+                        <span class="text-[#8CC096] font-bold shrink-0" aria-hidden="true">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Included / Why it works -->
+    <section id="incluye" class="scroll-mt-24 py-20 sm:py-28 bg-[#FCFDF9] border-b border-[#D8DFD5]" aria-labelledby="incluye-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 sm:mb-16 items-end">
+          <div class="lg:col-span-7">
+            <h2 id="incluye-title" class="type-heading text-[#141D16]">
+              Por qué Google Maps trae clientes más rápido que publicar todos los días<span class="text-[#4F7A59]">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="type-body text-[#515B53] max-w-[50ch]">
+              Ideal para odontólogos, veterinarias, talleres mecánicos, estéticas, peluquerías, cerrajerías y comercios con atención local.
+            </p>
+          </div>
+        </div>
+
+        <div class="divide-y divide-[#D8DFD5] border-y border-[#D8DFD5]">
+          {deliverables.map((item) => (
+            <div class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-baseline">
+              <div class="lg:col-span-5">
+                <h3 class="type-body font-bold text-[#141D16]">{item.title}</h3>
+              </div>
+              <div class="lg:col-span-7">
+                <p class="type-body text-[#515B53] max-w-[60ch]">{item.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="proceso" class="scroll-mt-24 py-20 sm:py-28 bg-[#1A2E20] text-[#F5F6F0]" aria-labelledby="maps-process-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-14 items-end">
+          <div class="lg:col-span-7">
+            <h2 id="maps-process-title" class="type-heading text-[#F5F6F0]">
+              Cómo trabajamos en 3 días<span class="text-[#8CC096]">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="type-body text-[#DCE8DC]/85 max-w-[48ch]">
+              Sin reuniones eternas ni palabras raras: revisamos tu ficha actual, la dejamos al 100% y te entregamos el cartel QR listo para imprimir.
+            </p>
+          </div>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          {timeline.map(([title, description], index) => (
+            <li class="border-t border-[#F5F6F0]/20 pt-6 flex flex-col">
+              <span class="type-sm font-semibold text-[#8CC096] mb-3" aria-hidden="true">
+                {index + 1}.
+              </span>
+              <h3 class="type-body font-bold text-[#F5F6F0] mb-2.5">{title}</h3>
+              <p class="type-sm text-[#DCE8DC]/85">{description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="preguntas" class="scroll-mt-24 py-20 sm:py-28" aria-labelledby="maps-faq-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <h2 id="maps-faq-title" class="type-heading text-[#141D16]">
+            Preguntas frecuentes<span class="text-[#4F7A59]">.</span>
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 border-t border-[#D8DFD5] divide-y divide-[#D8DFD5]">
+          {faqs.map(([question, answer]) => (
+            <details class="group py-6">
+              <summary class="flex items-center justify-between gap-6 cursor-pointer list-none type-body font-semibold text-[#141D16] hover:text-[#375B3F]">
+                <span>{question}</span>
+                <span
+                  class="shrink-0 w-8 h-8 rounded-full border border-[#D8DFD5] flex items-center justify-center type-sm text-[#375B3F] transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 type-body text-[#515B53] max-w-[58ch]">
+                {answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contacto" class="scroll-mt-24 py-24 sm:py-32 bg-[#FCFDF9] border-t border-[#D8DFD5]" aria-labelledby="maps-contact-title">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mx-auto text-center space-y-8">
+          <h2 id="maps-contact-title" class="type-heading text-[#141D16]">
+            Mandame el nombre de tu local y te digo cómo aparecés hoy<span class="text-[#4F7A59]">.</span>
+          </h2>
+
+          <p class="type-body text-[#515B53] max-w-[50ch] mx-auto">
+            Te mando gratis un audio o captura de 2 minutos mostrando qué le falta a tu ficha de Google Maps y qué podés mejorar esta misma semana.
+          </p>
+
+          <div class="pt-2 flex justify-center">
+            <a
+              href={waLink('Hola Fabricio! Te paso el nombre de mi negocio para revisar mi ficha de Google Maps:')}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pedir revisión gratuita por WhatsApp (abre en una nueva pestaña)"
+              class="group inline-flex min-h-12 items-center gap-3 px-9 py-4 rounded-full bg-[#1A2E20] text-[#F5F6F0] type-body font-semibold hover:bg-[#141D16] shadow-sm hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+            >
+              <span>Revisar mi ficha por WhatsApp</span>
+              <span class="text-[#8CC096] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+<script>
+  const mapsTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-maps-tab]'));
+  const mapsPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-maps-panel]'));
+
+  function activateMapsTab(targetId: string) {
+    mapsTabs.forEach((tab) => {
+      const isSelected = tab.dataset.mapsTab === targetId;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.classList.toggle('bg-[#F5F6F0]', isSelected);
+      tab.classList.toggle('text-[#141D16]', isSelected);
+      tab.classList.toggle('text-[#DCE8DC]/80', !isSelected);
+      tab.classList.toggle('hover:text-[#F5F6F0]', !isSelected);
+    });
+
+    mapsPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.mapsPanel !== targetId;
+    });
+  }
+
+  mapsTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.mapsTab) activateMapsTab(tab.dataset.mapsTab);
+    });
+
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const nextIndex = event.key === 'ArrowRight'
+        ? (index + 1) % mapsTabs.length
+        : (index - 1 + mapsTabs.length) % mapsTabs.length;
+      const nextTab = mapsTabs[nextIndex];
+      if (nextTab?.dataset.mapsTab) {
+        activateMapsTab(nextTab.dataset.mapsTab);
+        nextTab.focus();
+      }
+    });
+  });
+</script>

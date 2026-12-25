@@ -29,6 +29,13 @@ import { siteConfig } from '../data/siteConfig';
         Planes 72 hs
       </a>
       <a
+        href="/maps"
+        aria-current={Astro.url.pathname.replace(/\/$/, '') === '/maps' ? 'page' : undefined}
+        class="inline-flex min-h-11 items-center hover:text-[#141D16]"
+      >
+        Google Maps
+      </a>
+      <a
         href="/partners"
         aria-current={Astro.url.pathname.replace(/\/$/, '') === '/partners' ? 'page' : undefined}
         class="inline-flex min-h-11 items-center hover:text-[#141D16]"
